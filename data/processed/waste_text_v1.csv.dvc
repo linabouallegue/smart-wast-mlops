@@ -1,0 +1,5 @@
+outs:
+- md5: 24a5db2ec916a2fe3622e465e9a2373e
+  size: 91780
+  hash: md5
+  path: waste_text_v1.csv
