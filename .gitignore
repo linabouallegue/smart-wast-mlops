@@ -1,0 +1,7 @@
+__pycache__/
+.venv/
+mlflow.db
+mlruns/
+data/
+models/
+!.gitkeep
