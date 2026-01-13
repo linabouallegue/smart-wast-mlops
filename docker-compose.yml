@@ -1,0 +1,8 @@
+version: "3.9"
+
+services:
+  api:
+    image: smart-waste-api:v1
+    container_name: smart-waste-api
+    ports:
+      - "8000:8000"

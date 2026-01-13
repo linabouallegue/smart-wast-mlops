@@ -1,0 +1,38 @@
+\section{Déploiement et Mise en Production}
+
+Le déploiement de la solution de classification intelligente des déchets repose sur une architecture moderne utilisant \textbf{FastAPI} pour l'interface de programmation (API) et \textbf{Docker} pour la conteneurisation. Cette approche garantit à la fois des performances optimales et une portabilité totale de l'application.
+
+\subsection{Serveur d'Inférence avec FastAPI}
+
+L'interface de prédiction a été développée avec le framework FastAPI, choisi pour sa rapidité et sa gestion native de l'asynchronisme. L'API expose principalement deux points d'entrée :
+\begin{itemize}
+    \item \texttt{GET /} : Une route de vérification pour confirmer le bon fonctionnement du service.
+    \item \texttt{POST /predict} : Le point d'entrée principal acceptant un objet JSON contenant le texte à classifier.
+\end{itemize}
+
+Le schéma de données est rigoureusement contrôlé via \textbf{Pydantic}, assurant que les requêtes entrantes respectent le format attendu (\texttt{text: str}).
+
+Lors du démarrage, l'application charge les données traitées depuis \texttt{data/processed/waste\_text\_v1.csv} pour entraîner un modèle de \textbf{Régression Logistique} avec une vectorisation \textbf{TF-IDF}. Bien que cette approche soit simplifiée, elle assure que l'API dispose toujours d'un modèle opérationnel basé sur les dernières données disponibles.
+
+\subsection{Conteneurisation avec Docker}
+
+Pour assurer la cohérence entre les environnements de développement et de production, l'application est encapsulée dans une image Docker basée sur \texttt{python:3.10-slim}. Le processus de construction optimise la taille de l'image tout en incluant toutes les bibliothèques nécessaires (\texttt{pandas}, \texttt{scikit-learn}, \texttt{mlflow}, \texttt{fastapi}).
+
+\begin{lstlisting}[language=Dockerfile, caption=Configuration du Dockerfile pour le service d'inférence]
+FROM python:3.10-slim
+WORKDIR /app
+
+# Installation des dépendances
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Copie du code source et des données
+COPY . .
+
+EXPOSE 8000
+
+# Lancement du serveur Uvicorn
+CMD ["uvicorn", "src.inference.app:app", "--host", "0.0.0.0", "--port", "8000"]
+\end{lstlisting}
+
+Cette infrastructure permet un déploiement rapide et fiable sur n'importe quel service de cloud ou serveur local supportant Docker.
