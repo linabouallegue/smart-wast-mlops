@@ -36,3 +36,13 @@ CMD ["uvicorn", "src.inference.app:app", "--host", "0.0.0.0", "--port", "8000"]
 \end{lstlisting}
 
 Cette infrastructure permet un déploiement rapide et fiable sur n'importe quel service de cloud ou serveur local supportant Docker.
+
+\subsection{Intégration Continue avec GitHub Actions}
+
+Pour garantir la qualité du code et l'automatisation du déploiement, un pipeline d'Intégration Continue (CI) a été mis en place via \textbf{GitHub Actions}. À chaque modification poussée sur le dépôt, le pipeline exécute automatiquement les étapes suivantes :
+\begin{enumerate}
+    \item \textbf{Vérification du code} : Installation des dépendances et vérification de la syntaxe Python.
+    \item \textbf{Construction de l'image} : Création d'une nouvelle image Docker pour s'assurer que l'application reste "deployable".
+\end{enumerate}
+
+Cette automatisation élimine les erreurs manuelles et assure que la version en production est toujours testée et validée.
